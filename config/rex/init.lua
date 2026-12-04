@@ -74,7 +74,7 @@ local function focused_cwd(block_id)
   return (r.pwd:gsub("^file://[^/]*", ""))
 end
 
-local function open_layout(ctx, name, cwd)
+local function open_layout(ctx, name, cwd, show)
   local tabs = layouts[name]
   if not tabs then
     local names = {}
@@ -105,7 +105,10 @@ local function open_layout(ctx, name, cwd)
     rex.session.focus_window({ session_id = ctx.session_id, window_id = focus_id })
     -- The app keeps its own selected tab: ask it to show this one. pcall
     -- because there is no app to ask when the action runs headless.
-    pcall(rex.client.queue, "session.select", { session_id = ctx.session_id, window_id = focus_id })
+    -- show=false skips it (rx selects the session itself).
+    if show ~= false then
+      pcall(rex.client.queue, "session.select", { session_id = ctx.session_id, window_id = focus_id })
+    end
   end
 end
 
@@ -113,11 +116,11 @@ rex.action({
   name = "layout",
   title = "Open layout…",
   category = "Layouts",
-  args = { name = "string?", cwd = "string?" },
+  args = { name = "string?", cwd = "string?", show = "boolean?" },
   run = function(ctx, args)
     args = args or {}
     if args.name then
-      return open_layout(ctx, args.name, args.cwd)
+      return open_layout(ctx, args.name, args.cwd, args.show)
     end
     local items = {}
     for k in pairs(layouts) do
@@ -128,5 +131,20 @@ rex.action({
     if choice then
       open_layout(ctx, choice, args.cwd)
     end
+  end,
+})
+
+-- Layout names, for the rx fish function: rex do layouts --json
+rex.action({
+  name = "layouts",
+  title = "List layouts",
+  category = "Layouts",
+  run = function()
+    local names = {}
+    for k in pairs(layouts) do
+      names[#names + 1] = k
+    end
+    table.sort(names)
+    return names
   end,
 })
