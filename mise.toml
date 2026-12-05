@@ -293,6 +293,7 @@ run = [
 "brew:openbao" = "latest" # Provides a software solution to manage, store, and distribute sensitive data
 "brew:portless" = "latest" # Replace port numbers with stable, named local URLs for humans and agents
 "brew-cask:fork" = "latest" # Git client
+"brew-cask:davidnussio/tap/aitelier" = "latest" # Family image studio with consistent styles (GPT Image)
 
 [bootstrap.brew.taps]
 "davidnussio/tap" = "https://github.com/davidnussio/homebrew-tap.git"
