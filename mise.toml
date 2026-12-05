@@ -81,6 +81,12 @@ TrackpadTwoFingerFromRightEdgeSwipeGesture = 0 # no Notification Center swipe
 wvous-br-corner = 1 # no bottom-right hot corner
 wvous-br-modifier = 0
 
+# Rex terminal font, as in Ghostty. The Ayu Mirage theme is imported by hand
+# (Settings > Themes > Import Theme): Rex does not keep it in its defaults.
+[bootstrap.macos.defaults."com.superlogical.rex"]
+"Workspace.terminalFontName" = "Fira Code"
+"Workspace.terminalFontPointSize" = 16.0
+
 [bootstrap.macos.defaults."digital.twisted.noTunes"]
 replacement = "https://music.youtube.com/"
 
