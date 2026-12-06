@@ -294,6 +294,10 @@ run = [
 "brew:portless" = "latest" # Replace port numbers with stable, named local URLs for humans and agents
 "brew-cask:fork" = "latest" # Git client
 "brew-cask:davidnussio/tap/aitelier" = "latest" # Family image studio with consistent styles (GPT Image)
+"brew-cask:ngrok" = "latest" # Reverse proxy, secure introspectable tunnels to localhost
+"brew:binutils" = "latest" # GNU binary tools for native development
+"brew:cpio" = "latest" # Copies files into or out of a cpio or tar archive
+"brew:qemu" = "latest" # Generic machine emulator and virtualizer
 
 [bootstrap.brew.taps]
 "davidnussio/tap" = "https://github.com/davidnussio/homebrew-tap.git"

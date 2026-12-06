@@ -125,3 +125,8 @@ function __zoxide_z_complete
     command zoxide query -l --exclude "$curr_dir" -- $query 2>/dev/null
 end
 fish_add_path /opt/homebrew/opt/rustup/bin
+
+# Added by LM Studio CLI (lms)
+set -gx PATH $PATH /Users/david/.lmstudio/bin
+# End of LM Studio CLI section
+
