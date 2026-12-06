@@ -5,6 +5,10 @@
 rex.bind("cmd+k", "com.superlogical.terminal.clear")
 rex.bind("shift+cmd+k", "session.switch")
 
+-- Previous/next session, like cmd+shift+[ and ] for tabs.
+rex.bind("ctrl+cmd+[", "session.previous")
+rex.bind("ctrl+cmd+]", "session.next")
+
 -- zellij normal mode (config.kdl:31-41). Alt navigation stays out of
 -- Neovim's ctrl+h/j/k/l path.
 -- rex.bind("alt+h", "pane.focus", { direction = "left" })
