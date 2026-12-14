@@ -298,6 +298,12 @@ run = [
 "brew:binutils" = "latest" # GNU binary tools for native development
 "brew:cpio" = "latest" # Copies files into or out of a cpio or tar archive
 "brew:qemu" = "latest" # Generic machine emulator and virtualizer
+"brew-cask:codex" = "latest" # OpenAI's coding agent that runs in your terminal
+"brew-cask:rex-app" = "latest" # Terminal multiplexer with persistent sessions
+"brew:docker-compose" = "latest" # Isolated development environments using Docker
+"brew:ollama" = "latest" # Create, run, and share large language models (LLMs)
+"brew:mongosh" = "latest" # MongoDB Shell to connect, configure, query, and work with your MongoDB database
+"brew:python@3.14" = "latest" # Interpreted, interactive, object-oriented programming language
 
 [bootstrap.brew.taps]
 "davidnussio/tap" = "https://github.com/davidnussio/homebrew-tap.git"
